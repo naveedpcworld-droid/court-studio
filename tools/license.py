@@ -7,13 +7,13 @@
 
 Key ke baghair library search aur studio ke tools nahi chalte. Doosre PC pe wahi key = "doosra PC registered hai".
 Naya PC liya → teacher se "reset" karwao, phir yahan activate.
-Saved in ~/.court-studio/license.json (sirf is PC pe). Internet har ~12 ghante check, 7 din offline chal jata hai (server busy ho to bhi).
+Saved in ~/.court-studio/license.json (sirf is PC pe). Internet har ~12 ghante check, 30 din offline chal jata hai (server busy ho to bhi).
 """
 import hashlib, json, os, platform, subprocess, sys, time, urllib.error, urllib.request, uuid
 
 SERVER = os.environ.get('COURT_LICENSE_SERVER', 'https://court-studio-license.naveedpcworld.workers.dev')
 HOME = os.path.join(os.path.expanduser('~'), '.court-studio'); FILE = os.path.join(HOME, 'license.json')
-RECHECK = 12 * 3600; OFFLINE_GRACE = 7 * 86400
+RECHECK = 12 * 3600; OFFLINE_GRACE = 30 * 86400
 
 
 def _machine_id():
@@ -152,7 +152,7 @@ def require():
         r = _call('/check', d['key'])
     except Exception:                                   # no internet -> short grace period
         if time.time() - d.get('ok_at', 0) < OFFLINE_GRACE: return
-        sys.exit('🔑 License check ke liye internet chahiye (7 din se offline).')
+        sys.exit('🔑 License check ke liye internet chahiye (30 din se offline).')
     if not r.get('ok'):
         sys.exit('❌ ' + r.get('error', 'license refused'))
     d['ok_at'] = time.time(); _save(d)
