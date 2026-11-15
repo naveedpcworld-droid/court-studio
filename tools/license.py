@@ -7,13 +7,13 @@
 
 Key ke baghair library search aur studio ke tools nahi chalte. Doosre PC pe wahi key = "doosra PC registered hai".
 Naya PC liya → teacher se "reset" karwao, phir yahan activate.
-Saved in ~/.court-studio/license.json (sirf is PC pe). Internet har ~12 ghante check, 3 din offline chal jata hai.
+Saved in ~/.court-studio/license.json (sirf is PC pe). Internet har ~12 ghante check, 7 din offline chal jata hai (server busy ho to bhi).
 """
 import hashlib, json, os, platform, subprocess, sys, time, urllib.error, urllib.request, uuid
 
 SERVER = os.environ.get('COURT_LICENSE_SERVER', 'https://court-studio-license.naveedpcworld.workers.dev')
 HOME = os.path.join(os.path.expanduser('~'), '.court-studio'); FILE = os.path.join(HOME, 'license.json')
-RECHECK = 12 * 3600; OFFLINE_GRACE = 3 * 86400
+RECHECK = 12 * 3600; OFFLINE_GRACE = 7 * 86400
 
 
 def _machine_id():
@@ -56,12 +56,18 @@ def _call(path, key):
     try:
         return json.load(urllib.request.urlopen(req, timeout=20))
     except urllib.error.HTTPError as e:
+        if e.code >= 500 or e.code == 429: raise            # server busy/down = same as offline, never a refusal
         try: return json.load(e)
-        except Exception: return {'ok': False, 'error': f'server error {e.code}'}
+        except Exception: raise
 
 
 def activate(key):
-    r = _call('/activate', key.strip().upper())
+    r = None
+    for i in range(4):                                   # server busy -> retry a few times
+        try: r = _call('/activate', key.strip().upper()); break
+        except Exception as e:
+            if i == 3: sys.exit(f'❌ license server se rabta nahi ho saka ({e}). Internet check karke dobara chalao.')
+            time.sleep(5 * (i + 1))
     if not r.get('ok'): sys.exit('❌ ' + r.get('error', 'activation failed'))
     _save({'key': key.strip().upper(), 'device': device_id(), 'ok_at': time.time(), 'name': r.get('name', '')})
     print('✅ activated on this PC' + (f" ({r['name']})" if r.get('name') else '') + '. Ab sab tools chalenge.')
@@ -87,8 +93,12 @@ def sync_library(force=False):
         try:
             man = json.load(_post_raw('/library', dict(who, file='manifest.json'))); break
         except urllib.error.HTTPError as e:
-            if e.code != 403 or i == 7: sys.exit(f'❌ library download refused ({e.code}). License check karo: python3 tools/license.py status')
+            if e.code not in (403, 429, 500, 502, 503, 504) or i == 7:
+                sys.exit(f'❌ library download refused ({e.code}). License check karo: python3 tools/license.py status')
             if i == 0: print('⏳ license server se library ki ijazat aa rahi hai ...', flush=True)
+            time.sleep(8)
+        except Exception as e:                                # no internet / timeout
+            if i == 7: sys.exit(f'❌ library download nahi ho saki ({e}). Internet check karke dobara chalao.')
             time.sleep(8)
     vf = os.path.join(ROOT, 'library', '.files.json')         # sha of every file we already have
     try: have = json.load(open(vf))
@@ -142,7 +152,7 @@ def require():
         r = _call('/check', d['key'])
     except Exception:                                   # no internet -> short grace period
         if time.time() - d.get('ok_at', 0) < OFFLINE_GRACE: return
-        sys.exit('🔑 License check ke liye internet chahiye (3 din se offline).')
+        sys.exit('🔑 License check ke liye internet chahiye (7 din se offline).')
     if not r.get('ok'):
         sys.exit('❌ ' + r.get('error', 'license refused'))
     d['ok_at'] = time.time(); _save(d)
