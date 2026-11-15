@@ -20,7 +20,8 @@ def _machine_id():
     s = platform.system()
     try:
         if s == 'Darwin':
-            out = subprocess.run(['ioreg', '-rd1', '-c', 'IOPlatformExpertDevice'], capture_output=True, text=True).stdout
+            io = '/usr/sbin/ioreg' if os.path.exists('/usr/sbin/ioreg') else 'ioreg'   # absolute: launchd/cron PATH often lacks /usr/sbin
+            out = subprocess.run([io, '-rd1', '-c', 'IOPlatformExpertDevice'], capture_output=True, text=True).stdout
             for ln in out.splitlines():
                 if 'IOPlatformUUID' in ln: return ln.split('"')[-2]
         elif s == 'Windows':
