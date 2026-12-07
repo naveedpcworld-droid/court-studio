@@ -68,7 +68,8 @@ python3 tools/cases.py   <name>                         # cases dhoondo -> cases
 python3 tools/cases.py   <name> --pick N                # best case kaato (ya --all / --range a b)
 python3 tools/layout.py  <name>                         # cameras ke crop + full-screen moments
 #   -> projects/<name>/layout_check.jpg KHUD dekho: laal boxes cameras pe hain? warna layout.json edit karo
-#   (tum) script.json likho  — docs/SCRIPT-GUIDE.md ke mutabiq
+#   script.json: config.env SCRIPT_PROVIDER=claude (default) -> tum khud likho (docs/SCRIPT-GUIDE.md)
+#                SCRIPT_PROVIDER=openrouter|deepseek|custom -> python3 tools/write_script.py <name>  (DeepSeek likhta hai)
 python3 tools/voice.py   <name>                         # Brian Multilingual narrator + word timings
 python3 tools/build.py   <name> --template T05 --dry     # final length check -> skip/auto_trim se adjust
 python3 tools/build.py   <name> --template T05
@@ -102,9 +103,19 @@ Final ≈ cold open + saari narration + bachi hui hearing.
   (max ~110 words). Hearing jitni hai utni hi rahegi — bharti na karo.
 - Target se ±10% theek hai. Lambi hearing ko `keep` se 10 min mat banao — `keep` sirf bore hisse hatane ke liye.
 
+## 4a. Script kaun likhe — student ki marzi
+`config.env` mein `SCRIPT_PROVIDER`:
+- **claude** (default) — tum (Claude Code) khud `script.json` likho, jaise hamesha.
+- **openrouter / deepseek / custom** — `python3 tools/write_script.py <name>` chalao. Ye transcript + SCRIPT-GUIDE
+  DeepSeek ko bhejta hai, jawab validate karta hai (times, words, naam transcript mein hain?) aur `script.json` likhta hai.
+  Uske baad bhi tum **parh ke check karo** (facts, naam, `at` points) + `labels` / `info` theek karo, phir voice.
+  Error aaye ("problems ... draft saved") → draft theek karo ya khud likh do. Key: `SCRIPT_API_KEY`, test: `write_script.py --test`.
+Student pooche "DeepSeek se script likhwani hai" → `config.env.example` wala section dikhao, key `config.env` mein daalo.
+
 ## 4b. Voice (narrator) — student ki marzi
 Default **edge** = FREE (Brian Multilingual, koi key nahi). Behtar/apni awaaz chahiye to `config.env` mein:
-`VOICE_PROVIDER=ai33` + `AI33_KEY` + `AI33_VOICE` (ai33.pro, ElevenLabs voices sasti) ya
+`VOICE_PROVIDER=ai33` + `AI33_KEY` + `AI33_VOICE` (ai33.pro, ElevenLabs voices sasti — key: ai33.pro dashboard → API keys;
+voice: koi bhi ElevenLabs voice id, e.g. Brian `elevenlabs_nPczCjzI2devNBz1zQrb`; poora tareeqa `docs/SETUP.md`) ya
 `VOICE_PROVIDER=elevenlabs` + `ELEVENLABS_KEY` + `ELEVENLABS_VOICE`. Test: `python3 tools/voice.py --test ai33 "hello"`.
 
 ## 4c. Thumbnail (ChatGPT, student ka apna account) — har video ke saath

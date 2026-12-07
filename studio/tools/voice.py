@@ -48,6 +48,7 @@ def tts_edge(text, out, voice, rate):
 
 def tts_ai33(text, out, voice, speed):
     key = need('AI33_KEY', 'ai33'); voice = voice or need('AI33_VOICE', 'ai33')
+    if '_' not in voice: voice = 'elevenlabs_' + voice                     # plain ElevenLabs voice id pasted
     fields = {'text': text, 'voice_id': voice, 'speed': speed}
     bnd = uuid.uuid4().hex; body = b''
     for k, v in fields.items():

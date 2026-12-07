@@ -45,7 +45,7 @@ python3 tools/find_case.py suggest --n 8                       # tumhari taraf s
 cd studio
 python3 tools/fetch.py <project> "<url>" --section A B         # sirf woh hissa download + transcribe
 python3 tools/cases.py <project> --all                         # (section pehle se ek case hai)
-# phir studio/CLAUDE.md ka baqi flow: layout -> script -> voice -> build -> render
+# phir studio/CLAUDE.md ka baqi flow: layout -> script (Claude, ya DeepSeek: tools/write_script.py agar SCRIPT_PROVIDER set) -> voice -> build -> render
 ```
 Poori instructions (template choice, length, script, upload pack): @studio/CLAUDE.md
 

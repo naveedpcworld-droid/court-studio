@@ -34,6 +34,11 @@ Courtroom commentary YouTube niche — **ek repo mein sab kuch**:
 Setup: `studio/docs/SETUP.md` (python3, ffmpeg, yt-dlp, faster-whisper, edge-tts). Research templates (B01–B05)
 ke liye apni free keys `studio/config.env` mein (`config.env.example` dekho).
 
+**Optional choices** (`studio/config.env`, poora tareeqa `studio/docs/SETUP.md`):
+- **Voice:** default edge Brian = FREE. Behtar awaaz → `VOICE_PROVIDER=ai33` + ai33.pro key (dashboard → API keys) +
+  `AI33_VOICE` (koi bhi ElevenLabs voice id, e.g. `elevenlabs_nPczCjzI2devNBz1zQrb` = Brian).
+- **Script:** default Claude likhta hai. DeepSeek se → `SCRIPT_PROVIDER=openrouter` (ya `deepseek` / `custom`) + `SCRIPT_API_KEY`.
+
 ## Folders
 | | |
 |---|---|
