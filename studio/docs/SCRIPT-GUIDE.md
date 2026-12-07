@@ -35,37 +35,52 @@
 | `outro` | faisle ke baad. `broll` = faisle ke paas ka second. |
 
 ## Likhne ke rules (competitors se — Verdictly / CourtroomAlice / AudittheCourt)
-**Hook (60-80 words, ~25 sec):** kaun hai → kya kiya → judge ne kya kiya → ending ka tease (bataye baghair)
+**Hook (35-50 words, ~12-16 sec — Verdictly/CourtroomAlice naapa):** kaun hai → kya kiya → judge ne kya kiya → ending ka tease (bataye baghair)
 → **"Let's get into it."**
 > "This man walked into court on his own criminal case and told the judge he doesn't have a name. He says
 > he's not the defendant. He's the attorney of fact for the defendant... What happened next is one of the
 > cleanest shutdowns you'll ever see. Let's get into it."
 
-**Commentary block (70-110 words, ~25-35 sec):** kya hua (1-2 lines) + ye kyun ghalat/sahi hai (law ya
+**Commentary block (45-110 words, ~16-40 sec; research/B templates 170-260 words, 65-100 sec):** kya hua (1-2 lines) + ye kyun ghalat/sahi hai (law ya
 common sense, 1-2 lines) + aage kya hone wala hai ka tease. Kabhi kabhi viewer se sawal.
 - Short punchy sentences, 3rd person, past/present tense.
 - Judge ko **naam se** ("Judge Wolfe"), defendant ko "this sovereign citizen / this man / [naam]".
 - Halki roasting OK, gaali nahi. **Sirf transcript ke facts.** Dates/amounts transcript se.
 - Numbers words mein likho ("thirty-three days", "a thousand dollars") — voice behtar bolti hai.
 
-**Outro (70-100 words):** faisla saaf saaf (kya mila, kitna, kab) + 1 line verdict/opinion + comment ka sawal
+**Outro (60-140 words, ~20-55 sec; research/B templates 250-300 words ~100 sec):** faisla saaf saaf (kya mila, kitna, kab) + 1 line verdict/opinion + comment ka sawal
 ("Was the judge right...? Let me know in the comments.").
 
-## Pacing — voice kitni, commentary kitni (competitors se naapa)
-| | Rule |
+## Pacing — voice kitni, commentary kitni (competitors se NAAPA, Dec 2026)
+18 latest videos, 6 channels, speaker-ID se narrator vs court seconds gine — poori report:
+`~/Documents/Remotion/courtroom-niche/COMMENTARY-MEASURE.md`.
+
+| Channel (avg views) | Narration % | Blocks | Hook | Mid block | Outro | Court between blocks |
+|---|---|---|---|---|---|---|
+| Audit the Court (373K) | **23%** (19-28) | 5-9 | 57-120 s | 65-98 s | 91-116 s | ~6 min |
+| Verdictly (141K) | **14%** (13-16) | 2-4 | 12-16 s | ~40 s | 31-55 s | ~5 min |
+| CourtroomAlice (44K) | **9%** (7-12) | 4-5 | 13-16 s | 16-20 s | 19-24 s | ~4 min |
+| GavelCases (7K) | 6% | 1 | — | — | end summary 2-3 min | — |
+| Judge_Reacts (13K) / CourtLines (3.5K) | **0%** (sirf re-upload) | 0 | — | — | — | — |
+
+Sabaq: jitni asli commentary, utne views. 0% wale sab se chhote channels hain (aur reused-content ka khatra).
+
+| | Court Studio default |
 |---|---|
-| Final length | **Hearing ke hisaab se (HARD, kabhi 8-10 min default nahi):** hearing ≤20 min → poori (+narration) · 30 min → ~25 min · **1 ghanta → kam az kam 40 min** · 1.5 ghanta → ~50 min · **2 ghante → ~1 ghanta** · 3 ghante → ~75 min. Student ne khud length boli ho to wahi (`"target_min"` script.json mein). `build.py --dry` target dikhata hai aur "TOO SHORT" pe ruk kar theek karo. |
-| Hook | highlights 15-30 sec → narrator hook 20-30 sec (60-80 words) → "Let's get into it." Pehle 60 sec mein viewer ko conflict + sawal mil jaye. |
-| Narration share | **25-40%** of final video (Verdictly/CourtroomAlice ~25-30%, Audit the Court ~43%). Is se kam = sirf re-upload lagta hai; zyada = log court dekhne aaye hain. |
-| Commentary block | har **2-3 min** court ke baad ek, 25-40 sec (70-110 words). Research/B-roll templates mein 60-100 sec tak. |
-| Court clips | ek clip 1-4 min, kabhi 5+ min bina rukay nahi. |
+| Final length | **Hearing ke hisaab se (HARD, kabhi 8-10 min default nahi):** hearing ≤20 min → poori (+narration) · 30 min → ~25 min · **1 ghanta → kam az kam 40 min** · 1.5 ghanta → ~50 min · **2 ghante → ~1 ghanta** · 3 ghante → ~75 min. Student ne khud length boli ho to wahi (`"target_min"`). |
+| Narration share | **T templates: 12-20%** (Verdictly/Alice style). **B / research templates: 18-30%** (Audit the Court). `build.py --dry` dikhata hai; **10% se kam kabhi nahi** (re-upload lagta hai). |
+| Cold open | highlights 15-22 sec (real audio) → phir hook. |
+| Hook | **12-16 sec, 35-50 words** → "Let's get into it." (B templates: 60-120 sec case background). |
+| Commentary block | har **~4-5 min court** ke baad ek. T: **16-40 sec (45-110 words)**. B: 65-100 sec. |
+| Court clips | blocks ke beech 3-7 min court; 8+ min bina rukay nahi. |
+| Outro | faisla + opinion + comment ka sawal: **20-55 sec (60-140 words)**. B: ~100 sec. |
 | Kya katna | case numbers padhna, scheduling, "unmute yourself", doosre logon ke cases, khamoshi, breakout room. |
 | Kya rakhna | defendant ka claim, judge ka sawal/jawab, conflict ka peak, faisla, judge ka aakhri lecture. |
-| Outro | faisla saaf + 1 line sabaq + comment ka sawal, 25-35 sec. |
-`build.py --dry` length batata hai; narration % = (hook+blocks+outro seconds) / final.
+`build.py --dry` length + narration % batata hai; "TOO LITTLE commentary" aaye to blocks barhao.
 
 ## Kitne blocks?
-Har **2-3 min** hearing pe 1 block. 20 min video ≈ hook + 7 blocks + outro · 40 min ≈ hook + 14 + outro · 60 min ≈ hook + 20 + outro.
+Har **~4-5 min court** pe 1 block. 10 min video ≈ hook + 2 + outro · 20 min ≈ hook + 4 + outro · 40 min ≈ hook + 8 + outro · 60 min ≈ hook + 12 + outro.
+Narration % 12 se kam aaye → blocks thore lambe (35-40 sec) ya outro lamba. 20 se upar → blocks chhote.
 Lambi video mein `keep` sirf asli bore hisse nikaalne ke liye (case numbers, scheduling, khamoshi, doosre cases) — main points ke naam pe 1 ghante ko 10 min mat banao.
 `voice.py` ke baad `build.py --dry` se length dekho aur `skip`/blocks adjust karo.
 

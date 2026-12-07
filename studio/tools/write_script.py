@@ -27,10 +27,10 @@ DEFAULTS = {
     'custom':     ('', ''),
 }
 # Commentary targets — measured on competitors, see docs/SCRIPT-GUIDE.md "Pacing" (keep in sync)
-HOOK_WORDS = (55, 90)
-BLOCK_WORDS = (60, 120)
-OUTRO_WORDS = (55, 110)
-BLOCK_EVERY_MIN = 2.5          # one commentary block per ~2.5 min of kept hearing
+HOOK_WORDS = (35, 60)          # Verdictly / CourtroomAlice hook = 12-16 s
+BLOCK_WORDS = (45, 120)        # mid blocks 16-45 s
+OUTRO_WORDS = (60, 140)        # outro 20-55 s
+BLOCK_EVERY_MIN = 4.5          # one block per ~4-5 min of court (measured 4.0-5.3 min)
 
 
 def cfg():

@@ -127,13 +127,13 @@ Timeline Guide: Where to Add Each Paragraph  (table: Paragraph | Insert at video
 Below is the full timestamped transcript of a court hearing. Write commentary for a YouTube
 courtroom-commentary video.
 
-1) HOOK (60-80 words) for the very start of the video, in this style: "This sovereign citizen
+1) HOOK (35-50 words, ~15 sec) for the very start of the video, in this style: "This sovereign citizen
 looked Judge Simpson dead in the eye and asked him where he gets his authority. And Judge Simpson
 showed him exactly where..." — who the person is, what they did, how the judge reacted, tease the
 ending without revealing it, end with "Let's get into it."
 Also tell me the best 15-30 second clip (start-end time) to play BEFORE the hook as a cold open.
 
-2) 5 COMMENTARY PARAGRAPHS (80-110 words each), each with "Timeline: start–end" of the part it
+2) COMMENTARY PARAGRAPHS (45-110 words each, one per ~4-5 min of hearing), each with "Timeline: start–end" of the part it
 talks about. Each = what just happened + why it matters / who is wrong + tease what comes next.
 Short punchy sentences, 3rd person, call the judge by name, light roasting is fine, no swearing,
 only facts from the transcript. One paragraph may end with a question to the viewer.

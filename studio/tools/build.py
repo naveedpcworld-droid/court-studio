@@ -290,9 +290,18 @@ _tg = float(S['target_min']) * 60 if S.get('target_min') else target_len(_hl)
 print(f"hearing {int(_hl // 60)} min -> target {int(_tg // 60)} min" + (" (script target_min)" if S.get('target_min') else " (default rule)"))
 if t < _tg * 0.9:
     print(f"!! TOO SHORT by {int((_tg - t) // 60)} min. Fix: widen/remove 'keep' ranges, fewer 'skip', auto_trim 3-4, "
-          f"and add commentary blocks (one per 2-3 min of hearing). Do NOT ship a {int(t // 60)}-min video for a {int(_hl // 60)}-min hearing.")
+          f"and add commentary blocks (one per ~4-5 min of court). Do NOT ship a {int(t // 60)}-min video for a {int(_hl // 60)}-min hearing.")
 elif t > _tg * 1.25:
     print(f"!! LONGER than target by {int((t - _tg) // 60)} min — cut dead parts with 'skip' (case numbers, scheduling, silence).")
+# narrator share — measured on competitors (courtroom-niche/COMMENTARY-MEASURE.md, Dec 2026):
+# Verdictly 14% · CourtroomAlice 9% · Audit the Court 23% (research style) · re-upload channels 0% = smallest channels
+_ns = sum(dur(os.path.join(d, 'vo', v['id'] + '.mp3')) for v in vos)
+_lo, _hi = (18, 30) if T.get('broll') else (12, 20)
+print(f"narration {100 * _ns / t:.0f}% of video ({int(_ns)}s, target {_lo}-{_hi}%)")
+if _ns / t < (_lo - 2) / 100:
+    print(f"!! TOO LITTLE commentary — under {_lo - 2}% looks like a plain re-upload (reused-content risk). Add blocks / longer outro.")
+elif _ns / t > (_hi + 5) / 100:
+    print(f"!! TOO MUCH commentary — competitors stay under {_hi}%; viewers came for the court. Shorten blocks.")
 if a.dry: sys.exit()
 
 o = base('image', 0, t, 9, 0, 0, W, H)

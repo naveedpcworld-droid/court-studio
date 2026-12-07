@@ -99,8 +99,10 @@ Docket call na mile (sirf 1 case) to `--all`. Ghalat boundary ho to `--range sta
 Final ≈ cold open + saari narration + bachi hui hearing.
 - **Lambi** aa rahi hai → `script.json` mein `"skip": [[a,b], ...]` daalo (bore hisse: date setting,
   khamoshi, doosre logon ki baatein) ya `"auto_trim": 1.5` (khamoshi zyada kaato).
-- **Chhoti** aa rahi hai → zyada commentary blocks (har ~2 min hearing pe ek) aur thore lambe paragraphs
-  (max ~110 words). Hearing jitni hai utni hi rahegi — bharti na karo.
+- **Chhoti** aa rahi hai → `skip`/`keep` kam karo (hearing zyada rakho). Commentary blocks har **~4-5 min court** pe
+  ek (16-40 sec, 45-110 words) — hearing jitni hai utni hi rahegi, narration se bharti na karo.
+- **Narration %** (`build.py --dry` dikhata hai): T templates **12-20%**, B templates **18-30%** — competitors se naapa
+  (Verdictly 14%, Alice 9%, Audit the Court 23%; 0% wale channels sab se chhote). 10% se kam = re-upload lagta hai.
 - Target se ±10% theek hai. Lambi hearing ko `keep` se 10 min mat banao — `keep` sirf bore hisse hatane ke liye.
 
 ## 4a. Script kaun likhe — student ki marzi
